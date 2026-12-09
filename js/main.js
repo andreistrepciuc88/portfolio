@@ -115,7 +115,7 @@
       lines.push('Stima indicativa: ' + fmt(total) + ' – ' + fmt(high));
       summaryEl.textContent = lines.join('\n');
       if (mailBtn) {
-        mailBtn.setAttribute('href', 'mailto:andrei.strepciuc88@hotmail.com?subject=' + encodeURIComponent('Richiesta preventivo — A.STREP Studio') + '&body=' + encodeURIComponent(summaryEl.textContent));
+        mailBtn.setAttribute('href', 'mailto:a.strepstudio@gmail.com?subject=' + encodeURIComponent('Richiesta preventivo — A.STREP Studio') + '&body=' + encodeURIComponent(summaryEl.textContent));
       }
       if (feedbackEl) feedbackEl.textContent = '';
     }

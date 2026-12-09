@@ -21,4 +21,4 @@ Cartella pronta da caricare su un hosting, con il dominio del sito
 - Immagini (banner, foto dei progetti, logo AS blu) e font (Orbitron, Archivo) incorporati direttamente nei file HTML/CSS come data URI: nessuna cartella `assets/` da caricare
 
 Colori: nero, blu scuro elettrico, argento. Contatti: email
-andrei.strepciuc88@hotmail.com e Instagram @a.strepstudio (niente WhatsApp).
+a.strepstudio@gmail.com e Instagram @a.strepstudio (niente WhatsApp).

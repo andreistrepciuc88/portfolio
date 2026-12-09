@@ -18,7 +18,7 @@ Cartella pronta da caricare su un hosting, con il dominio del sito
 - `cookie.html` — Cookie Policy
 - `css/style.css` — tutto il CSS del sito
 - `js/main.js` — menu, filtri progetti, configuratore, banner cookie, email
-- `assets/` — banner, foto dei progetti, logo AS blu
+- Immagini (banner, foto dei progetti, logo AS blu) e font (Orbitron, Archivo) incorporati direttamente nei file HTML/CSS come data URI: nessuna cartella `assets/` da caricare
 
 Colori: nero, blu scuro elettrico, argento. Contatti: email
 andrei.strepciuc88@hotmail.com e Instagram @a.strepstudio (niente WhatsApp).

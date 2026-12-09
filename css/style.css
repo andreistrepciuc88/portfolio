@@ -272,6 +272,7 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
       footer small{color:var(--muted);display:block;margin-top:40px;font-size:13px;position:relative;border-top:1px solid var(--line);padding-top:22px}
       footer small a{color:var(--silver);text-decoration:underline;text-underline-offset:3px}
       footer small a:hover{color:var(--light)}
+      footer small button{color:var(--silver);background:none;border:0;padding:0;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
       footer .f-links button{color:var(--silver);background:none;border:0;padding:0;font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-align:left;min-height:auto}
       footer .f-links button:hover{color:var(--light)}
 

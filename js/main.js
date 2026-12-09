@@ -6,14 +6,35 @@
 (function () {
   if ('scrollRestoration' in window.history) { window.history.scrollRestoration = 'manual'; }
 
-  /* Banner cookie */
+  /* Banner cookie: compare una sola volta, alla prima visita.
+     La scelta "Ho capito" viene salvata in localStorage e in un cookie
+     tecnico (12 mesi, stesso sito), così il banner non ricompare a ogni
+     pagina né a ogni visita. "Preferenze cookie" nel footer lo riapre. */
   var cookieBanner = document.getElementById('cookieBanner');
+  var CONSENT_KEY = 'astrep-cookie-consent';
+  var CONSENT_COOKIE = 'astrep_cookie_consent';
+  function hasConsent() {
+    try {
+      if (window.localStorage && window.localStorage.getItem(CONSENT_KEY) === '1') return true;
+    } catch (e) {}
+    return (new RegExp('(?:^|;\\s*)' + CONSENT_COOKIE + '=1(?:;|$)')).test(document.cookie || '');
+  }
+  function saveConsent() {
+    try {
+      if (window.localStorage) window.localStorage.setItem(CONSENT_KEY, '1');
+    } catch (e) {}
+    try {
+      var cookie = CONSENT_COOKIE + '=1; max-age=31536000; path=/; SameSite=Lax';
+      if (window.location.protocol === 'https:') cookie += '; Secure';
+      document.cookie = cookie;
+    } catch (e) {}
+  }
   function showCookies() { if (cookieBanner) cookieBanner.classList.add('show'); }
   function hideCookies() { if (cookieBanner) cookieBanner.classList.remove('show'); }
   if (cookieBanner) {
-    window.setTimeout(showCookies, 600);
+    if (!hasConsent()) window.setTimeout(showCookies, 600);
     var okBtn = document.getElementById('cookieOkBtn');
-    if (okBtn) okBtn.addEventListener('click', hideCookies);
+    if (okBtn) okBtn.addEventListener('click', function () { saveConsent(); hideCookies(); });
     var detailsBtn = document.getElementById('cookieDetailsBtn');
     if (detailsBtn) detailsBtn.addEventListener('click', hideCookies);
     var bannerLink = document.getElementById('cookieBannerLink');
